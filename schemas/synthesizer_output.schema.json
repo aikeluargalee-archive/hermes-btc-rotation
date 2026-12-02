@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hermes Chief Synthesizer Output (S6_HERMES_DESK)",
+  "type": "object",
+  "required": [
+    "timestamp_myt",
+    "market_regime",
+    "alert_level",
+    "active_strategy",
+    "bias_direction",
+    "confidence_score",
+    "data_completeness_pct",
+    "dashboard_summary",
+    "required_confirmations_for_L3",
+    "proposed_limit_plan_if_confirmed",
+    "guardrail_audit"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "timestamp_myt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\+08:00$"
+    },
+    "market_regime": {
+      "type": "string",
+      "enum": ["BEARISH", "BULLISH", "SIDEWAYS"]
+    },
+    "alert_level": {
+      "type": "string",
+      "enum": [
+        "L0_STAND_DOWN",
+        "L1_WATCHLIST_ALERT",
+        "L2_DEVELOPING_OPPORTUNITY",
+        "L3_EXECUTION_READY"
+      ]
+    },
+    "active_strategy": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "STRATEGY_A_TREND_ROTATION",
+        "STRATEGY_B_MEAN_REVERSION"
+      ]
+    },
+    "bias_direction": {
+      "type": "string",
+      "enum": [
+        "STAND_DOWN",
+        "TACTICAL_SELL_BTC_TO_USDT",
+        "TACTICAL_BUY_BTC_FROM_USDT"
+      ]
+    },
+    "confidence_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "data_completeness_pct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "dashboard_summary": {
+      "type": "object",
+      "required": ["short_rotation_status", "buyback_status", "execution_decision"],
+      "additionalProperties": false,
+      "properties": {
+        "short_rotation_status": { "type": "string" },
+        "buyback_status": { "type": "string" },
+        "execution_decision": { "type": "string" }
+      }
+    },
+    "required_confirmations_for_L3": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "proposed_limit_plan_if_confirmed": {
+      "type": ["object", "null"],
+      "required": [
+        "action",
+        "core_btc_protected",
+        "zone_usd",
+        "invalidation_usd",
+        "min_rr_check_passed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": ["SELL_TACTICAL_BTC_LIMIT", "BUY_TACTICAL_BTC_LIMIT"]
+        },
+        "core_btc_protected": { "type": "boolean" },
+        "zone_usd": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "invalidation_usd": { "type": "number" },
+        "min_rr_check_passed": { "type": "boolean" }
+      }
+    },
+    "guardrail_audit": {
+      "type": "object",
+      "required": ["all_10_rules_passed", "veto_reason"],
+      "additionalProperties": false,
+      "properties": {
+        "all_10_rules_passed": { "type": "boolean" },
+        "veto_reason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

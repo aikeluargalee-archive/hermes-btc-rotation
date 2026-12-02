@@ -1,0 +1,12 @@
+# Secrets & local overrides
+.env
+data/manual_feeds.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dashboard.html

@@ -1,0 +1,73 @@
+{
+  "fixture_name": "Section 6 — 2 December Historical Calibration Snapshot",
+  "description": "Historical calibration fixture from HERMES-BTC-ROTATION PROTOCOL v1.0 Section 6 (not live prices). Bearish regime approaching $61,500 4H resistance with oversold daily RSI context and missing Tier-1/Tier-3 paid feeds explicitly flagged.",
+  "timestamp_myt": "2026-12-02T16:15:00+08:00",
+  "s1_micro_flow": {
+    "freshness": "MISSING_FEEDS",
+    "spot_cvd": null,
+    "perp_cvd": null,
+    "orderbook_depth": null,
+    "liquidation_heatmap": null,
+    "historical_volume_profile": {
+      "poc": 59950.0,
+      "vah": 61500.0,
+      "val": 57873.0,
+      "failed_acceptance_above_vah": false
+    }
+  },
+  "s2_structure_regime": {
+    "freshness": "LIVE",
+    "spot_price": 60650.0,
+    "range_4h_support": 57873.0,
+    "range_4h_resistance": 61500.0,
+    "daily_ema21": 63477.0,
+    "daily_sma50": 67800.0,
+    "daily_sma200": 71950.0,
+    "major_daily_ma_zone": [71464.0, 72491.0],
+    "atr_1d_usd": 2825.75,
+    "rsi_daily": 28.4,
+    "structure_4h": "LH_LL",
+    "anchored_vwap": 62180.0,
+    "approaching_or_testing_resistance": true,
+    "active_resistance_test": false,
+    "resistance_rejection_confirmed": false,
+    "lower_high_confirmed_4h": false,
+    "swept_4h_support": false,
+    "reclaimed_4h_support": false,
+    "higher_low_confirmed_4h": false
+  },
+  "s3_derivatives": {
+    "freshness": "LIVE",
+    "aggregate_oi_btc": {
+      "oi_btc": 542100.0,
+      "unit": "BTC_COINS",
+      "price_direction": "UP",
+      "oi_btc_direction": "DOWN"
+    },
+    "options_skew_iv_term": {
+      "skew_25d_7d": -7.8,
+      "skew_25d_30d": -5.4,
+      "iv_term_inverted": true,
+      "downside_skew_elevated": true
+    }
+  },
+  "s4_onchain_flow": {
+    "freshness": "MISSING_FEEDS",
+    "etf_netflows": null,
+    "exchange_netflows": null,
+    "sopr_sth_sopr": null,
+    "stablecoin_exchange_balances": null
+  },
+  "s5_macro_catalyst": {
+    "freshness": "LIVE",
+    "global_liquidity": {
+      "trend": "CONTRACTING",
+      "us_10y_real_yield": 2.15
+    },
+    "catalyst_event": {
+      "tier1_shock_active": false,
+      "minutes_since_headline": 0,
+      "headline": ""
+    }
+  }
+}

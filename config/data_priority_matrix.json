@@ -1,0 +1,143 @@
+{
+  "priority_matrix_version": "1.0",
+  "core_quad_metrics": [
+    "spot_cvd",
+    "orderbook_depth",
+    "liquidation_heatmap",
+    "historical_volume_profile"
+  ],
+  "feeds": [
+    {
+      "rank": 1,
+      "metric_id": "spot_cvd",
+      "name": "Spot CVD",
+      "importance": "ESSENTIAL",
+      "weight": 12,
+      "specialist": "S1_MICRO_FLOW",
+      "provider_primary": "binance_spot_aggtrades",
+      "provider_secondary": "coinglass_v4",
+      "decision_question": "Are spot buyers or sellers controlling executed trades?"
+    },
+    {
+      "rank": 2,
+      "metric_id": "orderbook_depth",
+      "name": "Order-Book Depth & Liquidity Changes",
+      "importance": "ESSENTIAL",
+      "weight": 12,
+      "specialist": "S1_MICRO_FLOW",
+      "provider_primary": "binance_spot_depth",
+      "provider_secondary": null,
+      "decision_question": "Where is visible resting bid/ask liquidity concentrated or pulling?"
+    },
+    {
+      "rank": 3,
+      "metric_id": "liquidation_heatmap",
+      "name": "Liquidation Heatmap & Cascade Flow",
+      "importance": "ESSENTIAL",
+      "weight": 11,
+      "specialist": "S1_MICRO_FLOW",
+      "provider_primary": "coinglass_v4",
+      "provider_secondary": null,
+      "decision_question": "Where might forced derivatives liquidations accelerate volatility?"
+    },
+    {
+      "rank": 4,
+      "metric_id": "etf_netflows",
+      "name": "Spot BTC ETF Netflows",
+      "importance": "VERY_HIGH",
+      "weight": 10,
+      "specialist": "S4_ONCHAIN_FLOW",
+      "provider_primary": "coinglass_v4",
+      "provider_secondary": "manual_daily_json",
+      "decision_question": "Is institutional spot demand absorbing supply or distributing?"
+    },
+    {
+      "rank": 5,
+      "metric_id": "exchange_netflows",
+      "name": "Exchange Netflows",
+      "importance": "VERY_HIGH",
+      "weight": 10,
+      "specialist": "S4_ONCHAIN_FLOW",
+      "provider_primary": "cryptoquant",
+      "provider_secondary": "glassnode",
+      "decision_question": "Are coins moving onto exchanges (sell risk) or into custody?"
+    },
+    {
+      "rank": 6,
+      "metric_id": "aggregate_oi_btc",
+      "name": "Aggregate Open Interest (in BTC)",
+      "importance": "VERY_HIGH",
+      "weight": 9,
+      "specialist": "S3_DERIVATIVES",
+      "provider_primary": "coinglass_v4",
+      "provider_secondary": "binance_futures_public",
+      "decision_question": "Is new leverage entering or unwinding across venues?"
+    },
+    {
+      "rank": 7,
+      "metric_id": "sopr_sth_sopr",
+      "name": "SOPR / STH-SOPR",
+      "importance": "VERY_HIGH",
+      "weight": 9,
+      "specialist": "S4_ONCHAIN_FLOW",
+      "provider_primary": "glassnode",
+      "provider_secondary": "cryptoquant",
+      "decision_question": "Are spent coins realizing capitulation losses or routine profits?"
+    },
+    {
+      "rank": 8,
+      "metric_id": "anchored_vwap",
+      "name": "Anchored VWAP (Swing High/Low)",
+      "importance": "HIGH",
+      "weight": 7,
+      "specialist": "S2_STRUCTURE_REGIME",
+      "provider_primary": "binance_spot_klines_local",
+      "provider_secondary": "tradingview_webhook",
+      "decision_question": "Is price reclaiming or trapped below volume-weighted cost basis?"
+    },
+    {
+      "rank": 9,
+      "metric_id": "historical_volume_profile",
+      "name": "Historical Volume Profile (POC/VAH/VAL)",
+      "importance": "HIGH",
+      "weight": 7,
+      "specialist": "S1_MICRO_FLOW",
+      "provider_primary": "binance_spot_klines_local",
+      "provider_secondary": "tradingview_webhook",
+      "decision_question": "Where has the market previously accepted or rejected high volume?"
+    },
+    {
+      "rank": 10,
+      "metric_id": "options_skew_iv_term",
+      "name": "Options Skew & IV Term Structure",
+      "importance": "HIGH",
+      "weight": 6,
+      "specialist": "S3_DERIVATIVES",
+      "provider_primary": "deribit_public",
+      "provider_secondary": "velo",
+      "decision_question": "Are sophisticated players hedging downside or pricing panic/complacency?"
+    },
+    {
+      "rank": 11,
+      "metric_id": "global_liquidity",
+      "name": "Global Liquidity Indicators",
+      "importance": "MEDIUM_HIGH",
+      "weight": 4,
+      "specialist": "S5_MACRO_CATALYST",
+      "provider_primary": "fred_api",
+      "provider_secondary": "manual_macro_json",
+      "decision_question": "Is the broader liquidity backdrop expanding or contracting?"
+    },
+    {
+      "rank": 12,
+      "metric_id": "stablecoin_exchange_balances",
+      "name": "Stablecoin Exchange Balances",
+      "importance": "MEDIUM_HIGH",
+      "weight": 3,
+      "specialist": "S4_ONCHAIN_FLOW",
+      "provider_primary": "cryptoquant",
+      "provider_secondary": "defillama_public",
+      "decision_question": "How much deployable spot buying power sits on exchanges?"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "protocol_name": "HERMES-BTC-ROTATION PROTOCOL",
+  "protocol_version": "1.0",
+  "timezone": "Asia/Kuala_Lumpur",
+  "timezone_offset": "+08:00",
+  "instrument": {
+    "pair": "BTC/USDT",
+    "market_type": "SPOT_ONLY",
+    "leverage_allowed": false,
+    "direction": "BIDIRECTIONAL_INVENTORY_ROTATION",
+    "style": "SWING",
+    "holding_horizon": "SEVERAL_DAYS_TO_WEEKS",
+    "order_preference": "STAGED_LIMIT_ORDERS"
+  },
+  "fees": {
+    "default_maker_fee_rate": 0.001,
+    "default_taker_fee_rate": 0.001,
+    "warn_on_taker_cross": true
+  },
+  "risk_management": {
+    "risk_per_trade_min_pct": 0.0025,
+    "risk_per_trade_max_pct": 0.0050,
+    "default_risk_per_trade_pct": 0.0050,
+    "min_reward_to_risk_ratio": 2.0,
+    "atr_invalidation_buffer_fraction": 0.25,
+    "min_rotation_atr_multiple": 0.50,
+    "prohibit_unbudgeted_averaging_down": true
+  },
+  "inventory_policy": {
+    "core_btc_min_ratio_of_btc": 0.50,
+    "min_dual_inventory_floor_pct": 0.05,
+    "regime_targets": {
+      "BEARISH": {
+        "usdt_reserve_target_range": [0.45, 0.70],
+        "btc_total_target_range": [0.30, 0.55],
+        "tactical_btc_max_tranche_pct": 0.25,
+        "strategy_b_buyback_cap_pct_of_usdt": 0.30
+      },
+      "BULLISH": {
+        "usdt_reserve_target_range": [0.15, 0.35],
+        "btc_total_target_range": [0.65, 0.85],
+        "tactical_btc_max_tranche_pct": 0.20,
+        "strategy_b_buyback_cap_pct_of_usdt": 0.50
+      },
+      "SIDEWAYS": {
+        "usdt_reserve_target_range": [0.35, 0.55],
+        "btc_total_target_range": [0.45, 0.65],
+        "tactical_btc_max_tranche_pct": 0.20,
+        "strategy_b_buyback_cap_pct_of_usdt": 0.35
+      }
+    }
+  },
+  "news_reaction_filter": {
+    "min_audit_window_minutes": 60,
+    "max_audit_window_minutes": 240,
+    "prohibit_knee_jerk_execution": true
+  },
+  "synthesizer_weights": {
+    "S1_MICRO_FLOW": 0.36,
+    "S2_STRUCTURE_REGIME": 0.26,
+    "S3_DERIVATIVES": 0.14,
+    "S4_ONCHAIN_FLOW": 0.16,
+    "S5_MACRO_CATALYST": 0.08
+  },
+  "default_posture": "WAIT. PREPARE. PRESERVE CAPITAL."
+}

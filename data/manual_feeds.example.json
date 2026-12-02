@@ -1,0 +1,27 @@
+{
+  "_comment": "Optional manual daily override file. Copy to data/manual_feeds.json (or commit sanitized daily updates) if you prefer manual ETF/On-Chain/Macro inputs without paid API keys.",
+  "timestamp_myt": "2026-12-02T09:00:00+08:00",
+  "etf_netflows": {
+    "daily_netflow_usd_m": -85.4
+  },
+  "exchange_netflows": {
+    "netflow_btc": 1450.0
+  },
+  "sopr_sth_sopr": {
+    "sopr": 0.992,
+    "sth_sopr": 0.978
+  },
+  "stablecoin_exchange_balances": {
+    "usd_b": 19.4
+  },
+  "global_liquidity": {
+    "trend": "CONTRACTING",
+    "us_10y_real_yield": 2.12
+  },
+  "catalyst_event": {
+    "tier1_shock_active": false,
+    "minutes_since_headline": 0,
+    "headline_sentiment": "NEUTRAL",
+    "headline": ""
+  }
+}

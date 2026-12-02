@@ -1,0 +1,102 @@
+name: Hermes Readiness Dashboard (GitHub Pages)
+
+on:
+  # Run 5 minutes after every 4H UTC candle close
+  schedule:
+    - cron: "5 */4 * * *"
+
+  # On-demand manual briefing from GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Telemetry source mode"
+        required: true
+        default: "live"
+        type: choice
+        options:
+          - live
+          - calibration_fixture
+      force_notify:
+        description: "Force Telegram/Discord notification even if alert level did not change"
+        required: false
+        default: false
+        type: boolean
+
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/data/history.json"
+      - "docs/data/latest_*.json"
+      - "docs/index.html"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "hermes-pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify 10 Guardrails, Schemas & 2 Dec Calibration Suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Run Hermes S1-S6 Synthesis & Build GitHub Pages (docs/)
+        env:
+          COINGLASS_API_KEY: ${{ secrets.COINGLASS_API_KEY }}
+          CRYPTOQUANT_API_KEY: ${{ secrets.CRYPTOQUANT_API_KEY }}
+          GLASSNODE_API_KEY: ${{ secrets.GLASSNODE_API_KEY }}
+          VELO_API_KEY: ${{ secrets.VELO_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'live' }}"
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force_notify }}" = "true" ]; then
+            FORCE_FLAG="--force-notify"
+          fi
+          PAGES_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          python -m hermes.cli build-pages --mode "$MODE" --pages-url "$PAGES_URL" $FORCE_FLAG
+
+      - name: Persist Rolling Audit History (docs/data/history.json)
+        run: |
+          git config user.name "hermes-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/history.json docs/data/latest_s6.json docs/data/latest_bundle.json docs/data/rotation_scorecard.json docs/index.html docs/.nojekyll
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hermes): update 4H readiness snapshot [skip ci]"
+            git push
+          else
+            echo "No changes to persist."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.0",
+  "initial_hodl_btc_baseline": 1.0,
+  "summary": {
+    "initial_hodl_btc_baseline": 1.0,
+    "current_portfolio_btc": 1.0,
+    "closed_rotations": 0,
+    "open_rotations": 0,
+    "accretive_rotations": 0,
+    "win_rate_pct": 0.0,
+    "cumulative_net_btc_delta": 0,
+    "vs_hodl_btc_benchmark": 1.0,
+    "vs_hodl_outperformance_pct": 0.0
+  },
+  "rotations": []
+}

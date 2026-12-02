@@ -1,0 +1,22 @@
+{
+  "timestamp_myt": "2026-12-02T17:03:14+08:00",
+  "market_regime": "BEARISH",
+  "alert_level": "L0_STAND_DOWN",
+  "active_strategy": "NONE",
+  "bias_direction": "STAND_DOWN",
+  "confidence_score": 33,
+  "data_completeness_pct": 53,
+  "dashboard_summary": {
+    "short_rotation_status": "AWAITING CONFIRMATION \u2014 No failed-recovery trigger at resistance yet",
+    "buyback_status": "AWAITING CONFIRMATION \u2014 No downside exhaustion / reclaim yet",
+    "execution_decision": "WAIT. PREPARE. PRESERVE CAPITAL."
+  },
+  "required_confirmations_for_L3": [
+    "No clean structural zone or exhaustion trigger active."
+  ],
+  "proposed_limit_plan_if_confirmed": null,
+  "guardrail_audit": {
+    "all_10_rules_passed": true,
+    "veto_reason": null
+  }
+}
