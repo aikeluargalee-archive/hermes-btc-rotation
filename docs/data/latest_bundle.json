@@ -3,7 +3,7 @@
   "version": "1.0",
   "mode": "live",
   "s6": {
-    "timestamp_myt": "2026-12-02T17:03:14+08:00",
+    "timestamp_myt": "2026-12-02T17:29:14+08:00",
     "market_regime": "BEARISH",
     "alert_level": "L0_STAND_DOWN",
     "active_strategy": "NONE",
@@ -29,13 +29,13 @@
   "critical_reference_levels": {
     "range_4h_support": 57300.38,
     "range_4h_resistance": 62248.91,
-    "daily_ema21": 63162.57,
+    "daily_ema21": 63149.3,
     "major_daily_ma_zone": [
-      71373.62,
-      72030.33
+      71372.89,
+      72027.41
     ],
     "atr_1d_usd": 2710.26,
-    "spot_price": 59998.0
+    "spot_price": 59852.0
   },
   "missing_metrics": [
     "liquidation_heatmap",
@@ -76,7 +76,7 @@
     {
       "consideration": "Buy immediately because RSI is oversold",
       "grade": "REJECTED \u2014 NOT JUSTIFIED",
-      "reasoning": "Violates Guardrail #4 (Daily RSI=30.13); oversold oscillators routinely stay oversold in downtrends."
+      "reasoning": "Violates Guardrail #4 (Daily RSI=29.33); oversold oscillators routinely stay oversold in downtrends."
     },
     {
       "consideration": "Buy a confirmed downside exhaustion",
@@ -97,7 +97,7 @@
   "specialists": {
     "S1_MICRO_FLOW": {
       "profile_id": "S1_MICRO_FLOW",
-      "timestamp_myt": "2026-12-02T17:03:14+08:00",
+      "timestamp_myt": "2026-12-02T17:29:14+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "liquidation_heatmap"
@@ -110,10 +110,10 @@
           {
             "side": "ASK",
             "price_zone": [
-              60000.0,
-              60300.0
+              59700.0,
+              60000.0
             ],
-            "strength": "MODERATE"
+            "strength": "LIGHT"
           },
           {
             "side": "BID",
@@ -133,18 +133,25 @@
     },
     "S2_STRUCTURE_REGIME": {
       "profile_id": "S2_STRUCTURE_REGIME",
-      "timestamp_myt": "2026-12-02T17:03:14+08:00",
+      "timestamp_myt": "2026-12-02T17:29:14+08:00",
       "data_freshness_status": "LIVE",
       "missing_metrics": [],
       "directional_bias": "BEARISH",
       "signal_strength_0_to_100": 74,
       "state_changes_detected": [
         {
+          "metric": "rsi_daily_context_only",
+          "previous_state": "NEUTRAL",
+          "current_state": "OVERSOLD_CONTEXT_ONLY",
+          "significance": "LOW",
+          "note": "Daily RSI=29.3 is oversold \u2014 informational only; NEVER a buy trigger (Guardrail #4)."
+        },
+        {
           "metric": "volatility_1d_atr",
           "previous_state": "NORMAL",
           "current_state": "ELEVATED_ATR",
           "significance": "MEDIUM",
-          "note": "1D ATR is $2,710.26 (4.52% of spot); widen invalidation & limit ladder."
+          "note": "1D ATR is $2,710.26 (4.53% of spot); widen invalidation & limit ladder."
         }
       ],
       "separated_liquidity_context": {
@@ -158,7 +165,7 @@
     },
     "S3_DERIVATIVES": {
       "profile_id": "S3_DERIVATIVES",
-      "timestamp_myt": "2026-12-02T17:03:14+08:00",
+      "timestamp_myt": "2026-12-02T17:29:14+08:00",
       "data_freshness_status": "LIVE",
       "missing_metrics": [],
       "directional_bias": "NEUTRAL",
@@ -175,7 +182,7 @@
     },
     "S4_ONCHAIN_FLOW": {
       "profile_id": "S4_ONCHAIN_FLOW",
-      "timestamp_myt": "2026-12-02T17:03:14+08:00",
+      "timestamp_myt": "2026-12-02T17:29:14+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "etf_netflows",
@@ -199,7 +206,7 @@
     },
     "S5_MACRO_CATALYST": {
       "profile_id": "S5_MACRO_CATALYST",
-      "timestamp_myt": "2026-12-02T17:03:14+08:00",
+      "timestamp_myt": "2026-12-02T17:29:14+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "global_liquidity"

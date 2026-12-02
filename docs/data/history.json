@@ -1,5 +1,18 @@
 [
   {
+    "timestamp_myt": "2026-12-02T17:29:14+08:00",
+    "mode": "live",
+    "spot_price": 59852.0,
+    "market_regime": "BEARISH",
+    "alert_level": "L0_STAND_DOWN",
+    "active_strategy": "NONE",
+    "bias_direction": "STAND_DOWN",
+    "confidence_score": 33,
+    "data_completeness_pct": 53,
+    "execution_decision": "WAIT. PREPARE. PRESERVE CAPITAL.",
+    "guardrails_passed": true
+  },
+  {
     "timestamp_myt": "2026-12-02T17:03:14+08:00",
     "mode": "live",
     "spot_price": 59998.0,
