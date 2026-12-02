@@ -2,8 +2,10 @@
   "protocol": "HERMES-BTC-ROTATION PROTOCOL",
   "version": "1.0",
   "mode": "live",
+  "workflow_url": "https://github.com/aikeluargalee-tech/hermes-btc-rotation/actions/workflows/hermes-pages.yml",
+  "schedule_note_myt": "Auto-runs every 4H candle close (00:05, 04:05, 08:05, 12:05, 16:05, 20:05 MYT) + On-Demand",
   "s6": {
-    "timestamp_myt": "2026-12-02T17:29:14+08:00",
+    "timestamp_myt": "2026-12-02T17:38:40+08:00",
     "market_regime": "BEARISH",
     "alert_level": "L0_STAND_DOWN",
     "active_strategy": "NONE",
@@ -29,13 +31,116 @@
   "critical_reference_levels": {
     "range_4h_support": 57300.38,
     "range_4h_resistance": 62248.91,
-    "daily_ema21": 63149.3,
+    "daily_ema21": 63145.54,
     "major_daily_ma_zone": [
-      71372.89,
-      72027.41
+      71372.68,
+      72026.59
     ],
     "atr_1d_usd": 2710.26,
-    "spot_price": 59852.0
+    "spot_price": 59810.71
+  },
+  "raw_metrics": {
+    "mode": "live",
+    "timestamp_myt": "2026-12-02T17:38:40+08:00",
+    "s1_micro_flow": {
+      "freshness": "MISSING_FEEDS",
+      "spot_cvd": {
+        "previous_state": "IMPROVING",
+        "current_state": "FLAT",
+        "prev_4candle_delta_btc": 1213.52,
+        "curr_4candle_delta_btc": 313.76,
+        "price_change_4h_pct": -1.4,
+        "sustained_breakdown_confirmed": false,
+        "sustained_demand_confirmed": false
+      },
+      "perp_cvd": null,
+      "orderbook_depth": {
+        "visible_orderbook_zones": [
+          {
+            "side": "ASK",
+            "price_zone": [
+              59700.0,
+              60000.0
+            ],
+            "strength": "LIGHT"
+          },
+          {
+            "side": "BID",
+            "price_zone": [
+              59700.0,
+              60000.0
+            ],
+            "strength": "MODERATE"
+          }
+        ],
+        "ask_wall_appeared_near_resistance": false
+      },
+      "liquidation_heatmap": null,
+      "historical_volume_profile": {
+        "poc": 60159.54,
+        "vah": 62093.97,
+        "val": 58740.95
+      }
+    },
+    "s2_structure_regime": {
+      "freshness": "LIVE",
+      "spot_price": 59810.71,
+      "range_4h_support": 57300.38,
+      "range_4h_resistance": 62248.91,
+      "structure_4h": "MIXED",
+      "approaching_or_testing_resistance": false,
+      "active_resistance_test": false,
+      "resistance_rejection_confirmed": false,
+      "lower_high_confirmed_4h": false,
+      "swept_4h_support": false,
+      "reclaimed_4h_support": false,
+      "higher_low_confirmed_4h": false,
+      "selling_volume_climax": false,
+      "downside_shock_move": false,
+      "daily_ema21": 63145.54,
+      "daily_sma50": 72026.59,
+      "daily_sma200": 71372.68,
+      "major_daily_ma_zone": [
+        71372.68,
+        72026.59
+      ],
+      "atr_1d_usd": 2710.26,
+      "rsi_daily": 29.1,
+      "anchored_vwap": 60189.96
+    },
+    "s3_derivatives": {
+      "freshness": "LIVE",
+      "aggregate_oi_btc": {
+        "oi_btc": 33369.09,
+        "unit": "BTC_COINS",
+        "source": "okx_public_swap_oi",
+        "price_direction": "FLAT",
+        "oi_btc_direction": "FLAT"
+      },
+      "options_skew_iv_term": {
+        "skew_25d_7d": -0.47,
+        "put_call_oi_ratio": 0.7889,
+        "mean_mark_iv_pct": 53.99,
+        "iv_term_inverted": false,
+        "downside_skew_elevated": false
+      }
+    },
+    "s4_onchain_flow": {
+      "freshness": "MISSING_FEEDS",
+      "etf_netflows": null,
+      "exchange_netflows": null,
+      "sopr_sth_sopr": null,
+      "stablecoin_exchange_balances": null
+    },
+    "s5_macro_catalyst": {
+      "freshness": "MISSING_FEEDS",
+      "global_liquidity": null,
+      "catalyst_event": {
+        "tier1_shock_active": false,
+        "minutes_since_headline": 0,
+        "headline": ""
+      }
+    }
   },
   "missing_metrics": [
     "liquidation_heatmap",
@@ -76,7 +181,7 @@
     {
       "consideration": "Buy immediately because RSI is oversold",
       "grade": "REJECTED \u2014 NOT JUSTIFIED",
-      "reasoning": "Violates Guardrail #4 (Daily RSI=29.33); oversold oscillators routinely stay oversold in downtrends."
+      "reasoning": "Violates Guardrail #4 (Daily RSI=29.1); oversold oscillators routinely stay oversold in downtrends."
     },
     {
       "consideration": "Buy a confirmed downside exhaustion",
@@ -97,7 +202,7 @@
   "specialists": {
     "S1_MICRO_FLOW": {
       "profile_id": "S1_MICRO_FLOW",
-      "timestamp_myt": "2026-12-02T17:29:14+08:00",
+      "timestamp_myt": "2026-12-02T17:38:40+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "liquidation_heatmap"
@@ -121,7 +226,7 @@
               59700.0,
               60000.0
             ],
-            "strength": "LIGHT"
+            "strength": "MODERATE"
           }
         ],
         "estimated_liquidation_clusters": []
@@ -133,7 +238,7 @@
     },
     "S2_STRUCTURE_REGIME": {
       "profile_id": "S2_STRUCTURE_REGIME",
-      "timestamp_myt": "2026-12-02T17:29:14+08:00",
+      "timestamp_myt": "2026-12-02T17:38:40+08:00",
       "data_freshness_status": "LIVE",
       "missing_metrics": [],
       "directional_bias": "BEARISH",
@@ -144,7 +249,7 @@
           "previous_state": "NEUTRAL",
           "current_state": "OVERSOLD_CONTEXT_ONLY",
           "significance": "LOW",
-          "note": "Daily RSI=29.3 is oversold \u2014 informational only; NEVER a buy trigger (Guardrail #4)."
+          "note": "Daily RSI=29.1 is oversold \u2014 informational only; NEVER a buy trigger (Guardrail #4)."
         },
         {
           "metric": "volatility_1d_atr",
@@ -165,7 +270,7 @@
     },
     "S3_DERIVATIVES": {
       "profile_id": "S3_DERIVATIVES",
-      "timestamp_myt": "2026-12-02T17:29:14+08:00",
+      "timestamp_myt": "2026-12-02T17:38:40+08:00",
       "data_freshness_status": "LIVE",
       "missing_metrics": [],
       "directional_bias": "NEUTRAL",
@@ -182,7 +287,7 @@
     },
     "S4_ONCHAIN_FLOW": {
       "profile_id": "S4_ONCHAIN_FLOW",
-      "timestamp_myt": "2026-12-02T17:29:14+08:00",
+      "timestamp_myt": "2026-12-02T17:38:40+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "etf_netflows",
@@ -206,7 +311,7 @@
     },
     "S5_MACRO_CATALYST": {
       "profile_id": "S5_MACRO_CATALYST",
-      "timestamp_myt": "2026-12-02T17:29:14+08:00",
+      "timestamp_myt": "2026-12-02T17:38:40+08:00",
       "data_freshness_status": "MISSING_FEEDS",
       "missing_metrics": [
         "global_liquidity"
