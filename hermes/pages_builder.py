@@ -12,16 +12,25 @@ from hermes.engine.synthesizer import SynthesisBundle
 from hermes.scorecard import RotationScorecard
 
 
-def _bundle_to_web_payload(bundle: SynthesisBundle, mode: str) -> Dict[str, Any]:
+def _bundle_to_web_payload(
+    bundle: SynthesisBundle,
+    mode: str,
+    raw_telemetry: Optional[Dict[str, Any]] = None,
+    workflow_url: Optional[str] = None,
+) -> Dict[str, Any]:
     out = bundle.output
     return {
         "protocol": "HERMES-BTC-ROTATION PROTOCOL",
         "version": "1.0",
         "mode": mode,
+        "workflow_url": workflow_url
+        or "https://github.com/aikeluargalee-tech/hermes-btc-rotation/actions/workflows/hermes-pages.yml",
+        "schedule_note_myt": "Auto-runs every 4H candle close (00:05, 04:05, 08:05, 12:05, 16:05, 20:05 MYT) + On-Demand",
         "s6": out.to_dict(),
         "guardrail_rule_results": dict(out.guardrail_audit.rule_results),
         "guardrail_warnings": list(out.guardrail_audit.warnings),
         "critical_reference_levels": dict(bundle.critical_reference_levels),
+        "raw_metrics": raw_telemetry or {},
         "missing_metrics": list(bundle.missing_metrics),
         "missing_evidence_labels": list(bundle.missing_evidence_labels),
         "news_assessment": asdict(bundle.news_assessment),
@@ -194,12 +203,16 @@ def _build_index_html(
       <div>
         <h1 class="title">HERMES-BTC-ROTATION PROTOCOL (v1.0)</h1>
         <div id="metaLine" class="subtitle"></div>
+        <div id="scheduleLine" class="subtitle" style="margin-top:3px;"></div>
       </div>
       <div class="btn-row">
         <span id="modeBadge" class="chip"></span>
+        <button id="copyPacketBtn" class="btn active" title="Copy complete S1-S6 + raw metrics + guardrail packet for Gemini deep analysis">Copy Gemini Packet</button>
+        <a id="runWorkflowLink" class="btn" href="https://github.com/aikeluargalee-tech/hermes-btc-rotation/actions/workflows/hermes-pages.yml" target="_blank" rel="noopener" style="text-decoration:none;">&#9654; Run Workflow &#8599;</a>
+        <button id="reloadBtn" class="btn" title="Fetch latest published JSON now">&#8635; Reload</button>
         <a class="btn" href="./data/latest_s6.json" target="_blank" style="text-decoration:none;">S6 JSON</a>
-        <a class="btn" href="./data/rotation_scorecard.json" target="_blank" style="text-decoration:none;">Scorecard JSON</a>
-        <button id="themeBtn" class="btn">Toggle Light/Dark</button>
+        <a class="btn" href="./data/rotation_scorecard.json" target="_blank" style="text-decoration:none;">Scorecard</a>
+        <button id="themeBtn" class="btn">Light/Dark</button>
       </div>
     </header>
 
@@ -378,6 +391,70 @@ def _build_index_html(
     const FALLBACK_BUNDLE = {embedded_bundle};
     const FALLBACK_HISTORY = {embedded_history};
     const FALLBACK_SCORECARD = {embedded_scorecard};
+    let CURRENT_BUNDLE = FALLBACK_BUNDLE;
+    let CURRENT_HISTORY = FALLBACK_HISTORY;
+    let CURRENT_SCORECARD = FALLBACK_SCORECARD;
+
+    function buildGeminiVerificationPacket() {{
+      const b = CURRENT_BUNDLE || FALLBACK_BUNDLE;
+      const sc = CURRENT_SCORECARD || FALLBACK_SCORECARD;
+      const packet = {{
+        protocol: "HERMES-BTC-ROTATION PROTOCOL (v1.0)",
+        exported_from: location.href,
+        snapshot_timestamp_myt: b.s6 ? b.s6.timestamp_myt : null,
+        mode: b.mode,
+        s6_synthesizer_output: b.s6,
+        guardrail_rule_results: b.guardrail_rule_results,
+        guardrail_warnings: b.guardrail_warnings,
+        critical_reference_levels: b.critical_reference_levels,
+        raw_available_metrics: b.raw_metrics,
+        missing_metrics: b.missing_metrics,
+        missing_evidence_labels: b.missing_evidence_labels,
+        news_reaction_assessment: b.news_assessment,
+        strategy_assessment: b.strategy_assessment,
+        scenario_evaluations: b.scenario_evaluations,
+        specialist_packets_s1_to_s5: b.specialists,
+        rotation_scorecard_summary: sc ? sc.summary : null
+      }};
+      return [
+        "Analyze and cross-audit this live HERMES-BTC-ROTATION (v1.0) BTC/USDT Spot telemetry packet against the 10 Permanent Desk Guardrails, Strategy A/B rules, Liquidity Firewall, and Section 8 JSON schemas.",
+        "Highlight any hidden risks, missing-evidence blind spots, key levels to watch, and whether the current WAIT / alert level is justified:",
+        "",
+        "```json",
+        JSON.stringify(packet, null, 2),
+        "```"
+      ].join("\\n");
+    }}
+
+    async function copyGeminiPacket() {{
+      const text = buildGeminiVerificationPacket();
+      const btn = document.getElementById("copyPacketBtn");
+      try {{
+        await navigator.clipboard.writeText(text);
+      }} catch (_err) {{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }}
+      const prev = btn.textContent;
+      btn.textContent = "✓ Copied Gemini Packet!";
+      setTimeout(() => {{ btn.textContent = prev; }}, 2200);
+    }}
+
+    function fetchFreshData() {{
+      if (!location.protocol.startsWith("http")) return;
+      const q = "?t=" + Date.now();
+      Promise.all([
+        fetch("./data/latest_bundle.json" + q, {{ cache: "no-store" }}).then(r => r.ok ? r.json() : CURRENT_BUNDLE).catch(() => CURRENT_BUNDLE),
+        fetch("./data/history.json" + q, {{ cache: "no-store" }}).then(r => r.ok ? r.json() : CURRENT_HISTORY).catch(() => CURRENT_HISTORY),
+        fetch("./data/rotation_scorecard.json" + q, {{ cache: "no-store" }}).then(r => r.ok ? r.json() : CURRENT_SCORECARD).catch(() => CURRENT_SCORECARD),
+      ]).then(([b, h, s]) => renderAll(b, h, s));
+    }}
 
     function fmtUsd(v) {{
       if (v === null || v === undefined || isNaN(v)) return "N/A";
@@ -417,9 +494,16 @@ def _build_index_html(
     }}
 
     function renderAll(bundle, history, scorecard) {{
+      CURRENT_BUNDLE = bundle;
+      CURRENT_HISTORY = history;
+      CURRENT_SCORECARD = scorecard;
       const s6 = bundle.s6;
       const refs = bundle.critical_reference_levels || {{}};
       document.getElementById("metaLine").textContent = `Updated (MYT): ${{s6.timestamp_myt}} • Pair: BTC/USDT Spot Only (0x Leverage) • 1D ATR: ${{fmtUsd(refs.atr_1d_usd)}}`;
+      document.getElementById("scheduleLine").textContent = `${{bundle.schedule_note_myt || "Auto-runs every 4H candle close (00:05 / 04:05 / 08:05 / 12:05 / 16:05 / 20:05 MYT) + On-Demand"}} • Tab auto-checks every 5m`;
+      if (bundle.workflow_url) {{
+        document.getElementById("runWorkflowLink").href = bundle.workflow_url;
+      }}
       document.getElementById("modeBadge").textContent = `MODE: ${{(bundle.mode || "live").toUpperCase()}}`;
       document.getElementById("execDecision").textContent = s6.dashboard_summary.execution_decision;
       document.getElementById("rotStatus").textContent = `${{s6.dashboard_summary.short_rotation_status}} | ${{s6.dashboard_summary.buyback_status}}`;
@@ -603,14 +687,20 @@ def _build_index_html(
     ["szEq", "szRisk", "szEntry", "szInval", "szAtr", "szTarget"].forEach(id => document.getElementById(id).addEventListener("input", recalcSizer));
     ["rotBtc", "rotSell", "rotBuy", "rotFee"].forEach(id => document.getElementById(id).addEventListener("input", recalcRot));
 
+    document.getElementById("copyPacketBtn").addEventListener("click", copyGeminiPacket);
+    document.getElementById("reloadBtn").addEventListener("click", () => {{
+      const btn = document.getElementById("reloadBtn");
+      btn.textContent = "↻ Refreshing...";
+      fetchFreshData();
+      setTimeout(() => {{ btn.textContent = "↻ Reload"; }}, 1000);
+    }});
+
     // Render embedded snapshot immediately, then attempt fresh JSON fetch when hosted on GitHub Pages
     renderAll(FALLBACK_BUNDLE, FALLBACK_HISTORY, FALLBACK_SCORECARD);
+    fetchFreshData();
+    // Lightweight silent auto-check every 5 minutes so an open tab picks up each 4H Actions deploy
     if (location.protocol.startsWith("http")) {{
-      Promise.all([
-        fetch("./data/latest_bundle.json", {{ cache: "no-store" }}).then(r => r.ok ? r.json() : FALLBACK_BUNDLE).catch(() => FALLBACK_BUNDLE),
-        fetch("./data/history.json", {{ cache: "no-store" }}).then(r => r.ok ? r.json() : FALLBACK_HISTORY).catch(() => FALLBACK_HISTORY),
-        fetch("./data/rotation_scorecard.json", {{ cache: "no-store" }}).then(r => r.ok ? r.json() : FALLBACK_SCORECARD).catch(() => FALLBACK_SCORECARD),
-      ]).then(([b, h, s]) => renderAll(b, h, s));
+      setInterval(fetchFreshData, 5 * 60 * 1000);
     }}
   </script>
 </body>
@@ -623,6 +713,8 @@ def build_github_pages_site(
     mode: str = "live",
     docs_dir: Optional[Path] = None,
     scorecard_path: Optional[Path] = None,
+    raw_telemetry: Optional[Dict[str, Any]] = None,
+    workflow_url: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Generate docs/index.html, docs/data/*.json, and docs/.nojekyll for GitHub Pages."""
     out_docs = Path(docs_dir) if docs_dir else (PROJECT_ROOT / "docs")
@@ -633,7 +725,9 @@ def build_github_pages_site(
     (out_docs / ".nojekyll").write_text("", encoding="utf-8")
 
     # 2. Export latest_s6.json & latest_bundle.json
-    web_payload = _bundle_to_web_payload(bundle, mode=mode)
+    web_payload = _bundle_to_web_payload(
+        bundle, mode=mode, raw_telemetry=raw_telemetry, workflow_url=workflow_url
+    )
     (data_out / "latest_s6.json").write_text(
         json.dumps(bundle.output.to_dict(), indent=2), encoding="utf-8"
     )

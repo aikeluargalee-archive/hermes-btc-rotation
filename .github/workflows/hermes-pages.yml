@@ -75,7 +75,8 @@ jobs:
             FORCE_FLAG="--force-notify"
           fi
           PAGES_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-          python -m hermes.cli build-pages --mode "$MODE" --pages-url "$PAGES_URL" $FORCE_FLAG
+          WORKFLOW_URL="${{ github.server_url }}/${{ github.repository }}/actions/workflows/hermes-pages.yml"
+          python -m hermes.cli build-pages --mode "$MODE" --pages-url "$PAGES_URL" --workflow-url "$WORKFLOW_URL" $FORCE_FLAG
 
       - name: Persist Rolling Audit History (docs/data/history.json)
         run: |

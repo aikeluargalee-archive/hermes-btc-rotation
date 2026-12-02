@@ -107,6 +107,8 @@ def cmd_build_pages(args: argparse.Namespace) -> int:
         mode=mode,
         docs_dir=Path(args.docs_dir) if args.docs_dir else None,
         scorecard_path=Path(args.ledger) if args.ledger else None,
+        raw_telemetry=telemetry,
+        workflow_url=args.workflow_url,
     )
     notify_res = notify_if_changed(
         bundle=bundle,
@@ -180,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pages.add_argument("--ledger", type=str, default=None, help="Optional rotation_scorecard.json path")
     p_pages.add_argument("--force-notify", action="store_true", help="Send webhook alert even if alert_level did not change")
     p_pages.add_argument("--pages-url", type=str, default=None, help="GitHub Pages URL to include in alert messages")
+    p_pages.add_argument("--workflow-url", type=str, default=None, help="GitHub Actions workflow URL for Run Workflow button")
     p_pages.set_defaults(func=cmd_build_pages)
 
     return parser

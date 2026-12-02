@@ -86,7 +86,14 @@ class TestIndicatorsAndPagesPipeline(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             docs_dir = Path(tmp) / "docs"
             sc_path = Path(tmp) / "scorecard.json"
-            res = build_github_pages_site(bundle, mode="calibration_fixture", docs_dir=docs_dir, scorecard_path=sc_path)
+            res = build_github_pages_site(
+                bundle,
+                mode="calibration_fixture",
+                docs_dir=docs_dir,
+                scorecard_path=sc_path,
+                raw_telemetry=fixture,
+                workflow_url="https://github.com/aikeluargalee-tech/hermes-btc-rotation/actions/workflows/hermes-pages.yml",
+            )
 
             self.assertTrue((docs_dir / ".nojekyll").exists())
             self.assertTrue((docs_dir / "index.html").exists())
@@ -100,9 +107,16 @@ class TestIndicatorsAndPagesPipeline(unittest.TestCase):
             self.assertEqual(s6_saved["alert_level"], "L1_WATCHLIST_ALERT")
             self.assertEqual(s6_saved["dashboard_summary"]["execution_decision"], "WAIT. PREPARE. PRESERVE CAPITAL.")
 
+            bundle_saved = json.loads((docs_dir / "data" / "latest_bundle.json").read_text(encoding="utf-8"))
+            self.assertIn("s2_structure_regime", bundle_saved["raw_metrics"])
+            self.assertIn("hermes-pages.yml", bundle_saved["workflow_url"])
+
             html_text = (docs_dir / "index.html").read_text(encoding="utf-8")
             self.assertIn("HERMES-BTC-ROTATION PROTOCOL (v1.0)", html_text)
             self.assertIn("WAIT. PREPARE. PRESERVE CAPITAL.", html_text)
+            self.assertIn("Copy Gemini Packet", html_text)
+            self.assertIn("Run Workflow", html_text)
+            self.assertIn("setInterval(fetchFreshData", html_text)
 
     def test_notifier_is_quiet_when_alert_level_unchanged(self) -> None:
         fixture = load_json(FIXTURES_DIR / "dec2_calibration_snapshot.json")
